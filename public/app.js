@@ -206,6 +206,9 @@ function applySeason() {
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bg));
 }
 applySeason();
+// Toppfeltet får bakgrunn bare når noe er rullet inn under det
+const markScrolled = () => document.querySelector(".top")?.classList.toggle("scrolled", window.scrollY > 4);
+window.addEventListener("scroll", markScrolled, { passive: true });
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applySeason);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) applySeason(); }); // ny årstid mens appen står åpen
 let actx = null, buffers = null, loadingSounds = null, bag = [], lastSound = -1;

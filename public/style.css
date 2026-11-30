@@ -212,6 +212,11 @@ main { padding: 0 var(--sp-4); }
   grid-template-areas: "brand conn me gear" "title title title title";
   column-gap: 10px;
   padding: calc(6px + env(safe-area-inset-top)) var(--sp-4) 6px;
+  background: transparent;
+  transition: background-color .2s;
+}
+/* Toppfeltet er gjennomsiktig; først når innholdet rulles under det, får det bakgrunn så teksten kan leses */
+.top.scrolled {
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
