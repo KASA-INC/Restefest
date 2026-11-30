@@ -1497,7 +1497,7 @@ $("#settingsBtn").onclick = () => {
   renderFeeds();
   $("#showHolidays").checked = showHolidays;
   $("#soundOn").checked = soundOn;
-  $("#seasonPick").value = store.get("season") || "auto";
+  markSeasonPick();
   renderPush();
   renderPlace();
   $("#settings").showModal();
@@ -1535,7 +1535,11 @@ function renderFeeds() {
   }));
 }
 
-$("#seasonPick").onchange = () => { store.set("season", $("#seasonPick").value); applySeason(); };
+function markSeasonPick() {
+  const v = store.get("season") || "auto";
+  document.querySelectorAll("[data-season-pick]").forEach((b) => { const on = b.dataset.seasonPick === v; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
+}
+document.querySelectorAll("[data-season-pick]").forEach((b) => (b.onclick = () => { store.set("season", b.dataset.seasonPick); applySeason(); markSeasonPick(); }));
 $("#soundOn").onchange = () => {
   soundOn = $("#soundOn").checked;
   store.set("sound", soundOn ? "on" : "off");

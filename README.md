@@ -121,7 +121,7 @@ Trengs en ny verdi, vurder først om den kan bli et av trinnene.
 
 **Farger («Pion»):** Blackberry, Meadow Flower, Pediment, Kurobeni og Copper Moon. Lys variant: lys Pediment-bakgrunn, Kurobeni-tekst og mørknet Meadow Flower som aksent. Mørk variant: Blackberry-bakgrunn, Pediment-tekst og lysnet Meadow Flower som aksent. Copper Moon brukes på tilkoblingsprikken og bursdager. Variablene står øverst i `style.css`.
 
-**Årstider:** Fargeprofil og bakgrunn skifter med årstiden: vinter (des–feb) er blå, vår (mar–mai) grønn, sommer (jun–aug) Pion og høst (sep–nov) oransje-brun. Alle har lys og mørk variant med samme oppbygning som Pion og god kontrast. Bakgrunnen er ett ikon per årstid (snøfnugg, blomst, sol, lønneblad) skalert langt større enn skjermen, i en tone like ved bakgrunnsfargen (`public/bg/<årstid>-lys|mork.svg`). Årstiden settes som `html[data-season]` av et lite skript i `<head>`, så fargene ikke blinker; under Innstillinger → Farger kan man låse én profil (lagres per enhet).
+**Årstider:** Fargeprofil og bakgrunn skifter med årstiden: vinter (des–feb) er blå, vår (mar–mai) grønn, sommer (jun–aug) Pion og høst (sep–nov) oransje-brun. Alle har lys og mørk variant med samme oppbygning som Pion og god kontrast. Bakgrunnen er ett ikon per årstid (snøfnugg, blomst, sol, lønneblad) skalert langt større enn skjermen, i en tone like ved bakgrunnsfargen (`public/bg/<årstid>-lys|mork.svg`). Årstiden settes som `html[data-season]` av et lite skript i `<head>`, så fargene ikke blinker; under Innstillinger → Farger velger man «Årstid» eller én av de fire fargene, som da brukes hele året (lagres per enhet).
 
 ## Logo og appikon
 

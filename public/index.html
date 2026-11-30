@@ -424,16 +424,14 @@
       <label class="check-row"><input type="checkbox" id="showHolidays"> Vis røde dager og merkedager (påske, advent, sankthans …) i kalenderen</label>
 
       <h3>Farger</h3>
-      <div class="field">
-        <select id="seasonPick" aria-label="Fargeprofil">
-          <option value="auto">Følg årstiden</option>
-          <option value="vinter">Vinter (blå)</option>
-          <option value="var">Vår (grønn)</option>
-          <option value="sommer">Sommer (Pion)</option>
-          <option value="host">Høst (oransje)</option>
-        </select>
+      <div class="season-pick" id="seasonPick" role="radiogroup" aria-label="Fargeprofil">
+        <button type="button" role="radio" data-season-pick="auto"><span class="sw sw-auto"></span>Årstid</button>
+        <button type="button" role="radio" data-season-pick="vinter"><span class="sw" style="--a:#3d5d82;--b:#e3e8ee"></span>Vinter</button>
+        <button type="button" role="radio" data-season-pick="var"><span class="sw" style="--a:#4b6a41;--b:#e5eae1"></span>Vår</button>
+        <button type="button" role="radio" data-season-pick="sommer"><span class="sw" style="--a:#76526a;--b:#ece4e6"></span>Pion</button>
+        <button type="button" role="radio" data-season-pick="host"><span class="sw" style="--a:#984d1c;--b:#efe4da"></span>Høst</button>
       </div>
-      <p class="muted small">Appen skifter farger og bakgrunn med årstiden: vinter desember–februar, vår mars–mai, sommer juni–august og høst september–november.</p>
+      <p class="muted small">«Årstid» skifter farger og bakgrunn av seg selv: vinter desember–februar, vår mars–mai, sommer (Pion) juni–august og høst september–november. Velger du en farge, brukes den hele året på denne enheten.</p>
 
       <h3>Lyd</h3>
       <label class="check-row"><input type="checkbox" id="soundOn"> Spill av en lyd når noe krysses av på listene</label>

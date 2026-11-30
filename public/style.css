@@ -101,6 +101,13 @@ html[data-season="host"] { --season-bg: url(bg/host-lys.svg); }
   html[data-season="host"] { --season-bg: url(bg/host-mork.svg); }
 }
 html { background: var(--bg); }
+/* Valg av fargeprofil i innstillingene */
+.season-pick { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-2); margin: var(--sp-2) 0; }
+.season-pick button { display: grid; justify-items: center; gap: 6px; padding: var(--sp-2) 0; border: 0; border-radius: var(--r-md); background: none; font-size: var(--fs-sm); color: var(--muted); }
+.season-pick button.on { color: var(--text); font-weight: 600; background: var(--accent-soft); }
+.season-pick .sw { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, var(--b) 0 50%, var(--a) 50% 100%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .08); }
+.season-pick button.on .sw { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.season-pick .sw-auto { background: conic-gradient(#3d5d82 0 25%, #4b6a41 0 50%, #76526a 0 75%, #984d1c 0); }
 html[data-season] body { background: transparent; }
 html[data-season] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg) var(--season-bg) top center / cover no-repeat; }
 
