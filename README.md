@@ -121,6 +121,8 @@ Trengs en ny verdi, vurder først om den kan bli et av trinnene.
 
 **Farger («Pion»):** Blackberry, Meadow Flower, Pediment, Kurobeni og Copper Moon. Lys variant: lys Pediment-bakgrunn, Kurobeni-tekst og mørknet Meadow Flower som aksent. Mørk variant: Blackberry-bakgrunn, Pediment-tekst og lysnet Meadow Flower som aksent. Copper Moon brukes på tilkoblingsprikken og bursdager. Variablene står øverst i `style.css`.
 
+**Årstider:** Fargeprofil og bakgrunn skifter med årstiden: vinter (des–feb) er blå, vår (mar–mai) grønn, sommer (jun–aug) Pion og høst (sep–nov) oransje-brun. Alle har lys og mørk variant med samme oppbygning som Pion og god kontrast. Bakgrunnen er ett ikon per årstid (snøfnugg, blomst, sol, lønneblad) skalert langt større enn skjermen, i en tone like ved bakgrunnsfargen (`public/bg/<årstid>-lys|mork.svg`). Årstiden settes som `html[data-season]` av et lite skript i `<head>`, så fargene ikke blinker; under Innstillinger → Farger kan man låse én profil (lagres per enhet).
+
 ## Logo og appikon
 
 Uka-logoen (ordet UKA) ligger i `public/logo.svg`, og symbolet (haken) i `public/symbol.svg`. Begge er renset for Illustrator-data. Ordmerket brukes i appikonene – `icon-any-192/512.png` med Mac-formet avrundet flis og gjennomsiktig marg (Mac/Windows), `icon-192/512.png` som «maskable» fulle kvadrater (Android) og `icon-180.png` for iPhone –, i toppfeltet, på velkomstskjermen og i delingsbildet (`og-image.png`). Symbolet brukes der ordmerket blir for smått: faviconet (`icon.svg` og `favicon-32.png`) og varselikonet i statuslinjen på Android (`badge-96.png`).

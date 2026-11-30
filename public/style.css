@@ -79,6 +79,31 @@
   }
 }
 
+/* ---------- Årstider ----------
+   Fargeprofil og bakgrunnsmønster skifter med årstiden (html[data-season], settes i <head> og i app.js):
+   vinter des–feb (blå), vår mar–mai (grønn), sommer jun–aug (Pion, grunnfargene over), høst sep–nov (oransje-brun).
+   Mønsteret er ett ikon per årstid skalert langt større enn skjermen: snøfnugg, blomst, sol og lønneblad. */
+html[data-season] { --season-bg: url(bg/sommer-lys.svg); }
+html[data-season="vinter"] { --bg: #e3e8ee; --surface: #f7f9fb; --text: #17202b; --muted: #526072; --line: #d6dee8; --accent: #3d5d82; --accent-ink: #f7f9fb; --accent-soft: #d8e2ee; --honey: #b49a86; --ok: #7fa3c0; --shadow: 0 1px 2px rgb(24 36 58 / 0.07), 0 6px 18px rgb(24 36 58 / 0.09); }
+html[data-season="var"] { --bg: #e5eae1; --surface: #f8faf5; --text: #1b2419; --muted: #55634d; --line: #d8e0d0; --accent: #4b6a41; --accent-ink: #f8faf5; --accent-soft: #dbe6d2; --honey: #bf9e7f; --ok: #7f9a5c; --shadow: 0 1px 2px rgb(29 43 32 / 0.07), 0 6px 18px rgb(29 43 32 / 0.09); }
+html[data-season="host"] { --bg: #efe4da; --surface: #fcf7f2; --text: #2a1a10; --muted: #6b5343; --line: #e6d5c6; --accent: #984d1c; --accent-ink: #fcf7f2; --accent-soft: #f3dac6; --honey: #b5824e; --ok: #c27a3a; --shadow: 0 1px 2px rgb(47 27 18 / 0.07), 0 6px 18px rgb(47 27 18 / 0.09); }
+html[data-season="vinter"] { --season-bg: url(bg/vinter-lys.svg); }
+html[data-season="var"] { --season-bg: url(bg/var-lys.svg); }
+html[data-season="sommer"] { --season-bg: url(bg/sommer-lys.svg); }
+html[data-season="host"] { --season-bg: url(bg/host-lys.svg); }
+@media (prefers-color-scheme: dark) {
+  html[data-season="vinter"] { --bg: #18243a; --surface: #233350; --text: #ebf0f6; --muted: #b5c3d6; --line: #33476a; --accent: #a9c4e6; --accent-ink: #101a2b; --accent-soft: #304a70; --honey: #c6ab92; --ok: #8fb1c9; --shadow: 0 1px 2px rgb(6 10 20 / 0.3), 0 6px 18px rgb(6 10 20 / 0.3); }
+  html[data-season="var"] { --bg: #1d2b20; --surface: #283b2c; --text: #eef3ea; --muted: #bccab4; --line: #38513c; --accent: #b7d4a0; --accent-ink: #142016; --accent-soft: #36523a; --honey: #c6ab92; --ok: #9fbf7f; --shadow: 0 1px 2px rgb(6 14 8 / 0.3), 0 6px 18px rgb(6 14 8 / 0.3); }
+  html[data-season="host"] { --bg: #2f1b12; --surface: #42271a; --text: #f5ece4; --muted: #d8bca8; --line: #5a3524; --accent: #f0a868; --accent-ink: #2a1408; --accent-soft: #613822; --honey: #d0a072; --ok: #e09a5a; --shadow: 0 1px 2px rgb(16 8 4 / 0.3), 0 6px 18px rgb(16 8 4 / 0.3); }
+  html[data-season="vinter"] { --season-bg: url(bg/vinter-mork.svg); }
+  html[data-season="var"] { --season-bg: url(bg/var-mork.svg); }
+  html[data-season="sommer"] { --season-bg: url(bg/sommer-mork.svg); }
+  html[data-season="host"] { --season-bg: url(bg/host-mork.svg); }
+}
+html { background: var(--bg); }
+html[data-season] body { background: transparent; }
+html[data-season] body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg) var(--season-bg) top center / cover no-repeat; }
+
 /* ---------- Grunnlag ---------- */
 * { box-sizing: border-box; }
 html, body { margin: 0; }

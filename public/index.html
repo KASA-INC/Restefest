@@ -20,6 +20,8 @@
   <meta name="twitter:title" content="Uka – familiens uke på ett sted">
   <meta name="twitter:description" content="Handleliste, ukemeny og kalender som hele familien deler – synkronisert med en gang.">
   <meta name="twitter:image" content="/og-image.png?v=pion">
+  <!-- Årstid: fargeprofil og bakgrunn (settes før siden tegnes, så fargene ikke blinker) -->
+  <script>(function(){var a=["vinter","vinter","var","var","var","sommer","sommer","sommer","host","host","host","vinter"][new Date().getMonth()];try{var v=localStorage.getItem("season");if(v&&v!=="auto")a=v}catch(e){}document.documentElement.setAttribute("data-season",a)})()</script>
   <meta name="theme-color" content="#ece4e6" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#421b2e" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -420,6 +422,18 @@
 
       <h3>Helligdager og merkedager</h3>
       <label class="check-row"><input type="checkbox" id="showHolidays"> Vis røde dager og merkedager (påske, advent, sankthans …) i kalenderen</label>
+
+      <h3>Farger</h3>
+      <div class="field">
+        <select id="seasonPick" aria-label="Fargeprofil">
+          <option value="auto">Følg årstiden</option>
+          <option value="vinter">Vinter (blå)</option>
+          <option value="var">Vår (grønn)</option>
+          <option value="sommer">Sommer (Pion)</option>
+          <option value="host">Høst (oransje)</option>
+        </select>
+      </div>
+      <p class="muted small">Appen skifter farger og bakgrunn med årstiden: vinter desember–februar, vår mars–mai, sommer juni–august og høst september–november.</p>
 
       <h3>Lyd</h3>
       <label class="check-row"><input type="checkbox" id="soundOn"> Spill av en lyd når noe krysses av på listene</label>

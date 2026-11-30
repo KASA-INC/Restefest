@@ -195,6 +195,19 @@ function render() {
 // og samme lyd kommer aldri to ganger på rad). Web Audio gir lyd uten forsinkelse.
 const SOUND_FILES = [1, 2, 3, 4, 5].map((n) => `sounds/done-${n}.mp3`);
 let soundOn = store.get("sound") !== "off";
+
+// ---------- Årstid: fargeprofil og bakgrunn ----------
+const SEASONS = ["vinter", "vinter", "var", "var", "var", "sommer", "sommer", "sommer", "host", "host", "host", "vinter"];
+const seasonNow = () => { const v = store.get("season"); return v && v !== "auto" ? v : SEASONS[new Date().getMonth()]; };
+function applySeason() {
+  document.documentElement.dataset.season = seasonNow();
+  // Statuslinjen (theme-color) følger bakgrunnsfargen
+  const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute("content", bg));
+}
+applySeason();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applySeason);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) applySeason(); }); // ny årstid mens appen står åpen
 let actx = null, buffers = null, loadingSounds = null, bag = [], lastSound = -1;
 
 function loadSounds() {
@@ -1484,6 +1497,7 @@ $("#settingsBtn").onclick = () => {
   renderFeeds();
   $("#showHolidays").checked = showHolidays;
   $("#soundOn").checked = soundOn;
+  $("#seasonPick").value = store.get("season") || "auto";
   renderPush();
   renderPlace();
   $("#settings").showModal();
@@ -1521,6 +1535,7 @@ function renderFeeds() {
   }));
 }
 
+$("#seasonPick").onchange = () => { store.set("season", $("#seasonPick").value); applySeason(); };
 $("#soundOn").onchange = () => {
   soundOn = $("#soundOn").checked;
   store.set("sound", soundOn ? "on" : "off");
