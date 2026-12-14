@@ -45,6 +45,7 @@ Forsiden har OpenGraph- og Twitter-metadata med tittel, beskrivelse og delingsbi
 Hver enhet kan slå på varsler under Innstillinger → Varsler, og velge hver type for seg:
 
 - **Påminnelse før avtaler** (10 min – 2 timer før; også avtaler fra andre kalendere)
+  - Hver avtale kan også ha sitt eget **Varsel** i avtaleskjemaet: «Ingen», «Når den starter», 5 min – 1 dag før. Heldagsavtaler og bursdager kan varsles samme dag kl. 08, dagen før kl. 18 eller en uke før kl. 18. Varselet på avtalen gjelder for alle i familien som har påminnelser slått på.
 - **Morgenoversikt** med dagens avtaler, bursdager og middag (valgfritt klokkeslett)
 - **Middag i dag** fra ukemenyen, med antall varer på handlelisten
 - **Endringer fra familien**: nye varer og avtaler fra de *andre* enhetene, samlet i ett varsel etter halvannet minutt

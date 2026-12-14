@@ -44,7 +44,7 @@ export const dinnerOn = (state, iso) => {
 // Avtaler en dag: egne (med gjentakelser) og fra andre kalendere. Heldagsavtaler først.
 export function eventsOn(state, ext, iso) {
   const own = (state.events || []).filter((e) => occursOn(e, iso))
-    .map((e) => ({ key: e.id, title: e.title, time: e.time || "", end: e.end || "", bday: e.kind === "bday", born: e.born }));
+    .map((e) => ({ key: e.id, title: e.title, time: e.time || "", end: e.end || "", bday: e.kind === "bday", born: e.born, alert: e.alert || "" }));
   const other = (ext || []).filter((e) => e.date === iso)
     .map((e) => ({ key: `x:${e.feed}:${e.title}`, title: e.title, time: e.time || "", end: e.end || "" }));
   return [...own, ...other].sort((a, b) => (a.time || "").localeCompare(b.time || ""));
@@ -61,7 +61,13 @@ const evLine = (e, iso) => {
   }
   return e.time ? `${e.time} ${e.title}` : e.title;
 };
-const inText = (min) => (min >= 60 ? (min === 60 ? "Om 1 time" : `Om ${min / 60} timer`) : `Om ${min} minutter`);
+const inText = (min) => (min === 0 ? "Starter nå" : min >= 1440 ? "I morgen" : min >= 60 ? (min === 60 ? "Om 1 time" : `Om ${min / 60} timer`) : `Om ${min} minutter`);
+
+// Varsel valgt på én avtale. Med klokkeslett: minutter før («0» = når den starter) eller «off».
+// Heldag og bursdag: «d0» samme dag kl. 08, «d1» dagen før kl. 18, «d7» en uke før kl. 18.
+export const TIMED_ALERTS = ["off", "0", "5", "15", "30", "60", "120", "1440"];
+export const DAY_ALERTS = ["d0", "d1", "d7"];
+export const cleanAlert = (a, timed) => ((timed ? TIMED_ALERTS : DAY_ALERTS).includes(String(a)) ? String(a) : "");
 
 export const DEFAULT_PREFS = { remind: true, remindMin: 30, morning: true, morningAt: "07:00", dinner: true, dinnerAt: "15:00", changes: true };
 const HM_RE = /^([01]\d|2[0-3]):[0-5]\d$/;
@@ -78,7 +84,7 @@ export function cleanPrefs(p = {}) {
 export function dueBetween(state, ext, subs, fromMs, toMs) {
   const out = [];
   const first = addDays(osloNow(fromMs).iso, -1);
-  const last = osloNow(toMs + 3 * 3600e3).iso; // påminnelser kan gjelde avtaler litt etter toMs
+  const last = osloNow(toMs + 7 * 864e5 + 3 * 3600e3).iso; // påminnelser kan gjelde avtaler opptil en uke etter toMs
   const cache = {};
   const dayEvents = (iso) => (cache[iso] ||= eventsOn(state, ext, iso));
   for (let iso = first; iso <= last; iso = addDays(iso, 1)) {
@@ -109,12 +115,27 @@ export function dueBetween(state, ext, subs, fromMs, toMs) {
       }
       if (p.remind) {
         for (const e of dayEvents(iso)) {
-          if (!e.time || e.bday) continue;
-          add(osloToUtc(iso, e.time) - p.remindMin * 60e3, `r:${e.key}:${iso}:${e.time}`, {
+          if (e.alert === "off") continue;
+          if (!e.time) {
+            // Heldag og bursdag varsles bare når det er valgt på avtalen (ellers dekker morgenoversikten dem).
+            const d = /^d(\d)$/.exec(e.alert);
+            if (!d) continue;
+            const n = +d[1];
+            const when = n === 0 ? "I dag" : n === 1 ? "I morgen" : `Om en uke, ${dateText(iso)}`;
+            add(osloToUtc(addDays(iso, -n), n ? "18:00" : "08:00"), `a:${e.key}:${iso}:${e.alert}`, {
+              title: e.bday ? evLine(e, iso) : e.title,
+              body: n === 0 ? `I dag, ${dateText(iso)}` : when,
+              tag: `remind-${e.key}-${iso}`, url: "/?vis=cal",
+            }, { urgency: "high", ttl: 6 * 3600 });
+            continue;
+          }
+          if (e.bday) continue;
+          const min = /^\d+$/.test(e.alert) ? +e.alert : p.remindMin;
+          add(osloToUtc(iso, e.time) - min * 60e3, `r:${e.key}:${iso}:${e.time}:${min}`, {
             title: `${e.title} kl. ${e.time}`,
-            body: `${inText(p.remindMin)}${e.end ? ` · til ${e.end}` : ""}`,
+            body: `${inText(min)}${e.end ? ` · til ${e.end}` : ""}`,
             tag: `remind-${e.key}-${iso}`, url: "/?vis=cal",
-          }, { urgency: "high", ttl: p.remindMin * 60 });
+          }, { urgency: "high", ttl: Math.max(600, Math.min(min, 120) * 60) });
         }
       }
     }

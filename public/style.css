@@ -579,3 +579,4 @@ dialog::backdrop { background: color-mix(in srgb, var(--text) 45%, transparent);
 .rest-head { margin: 0 0 2px; line-height: 0; }
 .rf-logo { display: block; width: min(240px, 66%); height: auto; margin-left: -2px; }
 .rest-lead { margin: 0 2px 12px; }
+#evAlertWrap > span { display: flex; align-items: center; gap: 6px; }

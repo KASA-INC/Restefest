@@ -1066,6 +1066,7 @@ function syncRepeatUi() {
   const bday = $("#evBday").checked;
   $("#evTimeRow").hidden = $("#evRepeatRow").hidden = $("#evIconWrap").hidden = bday;
   $("#evAllDay").hidden = bday || !!$("#evTime").value;
+  renderAlert();
   if (bday) {
     $("#evDaysWrap").hidden = true;
     $("#evDateLabel").textContent = "Fødselsdato (med årstall gir alder)";
@@ -1115,6 +1116,7 @@ function openEvent(ev) {
   $("#evDate").value = ev.date;
   $("#evTime").value = ev.time || "";
   $("#evEnd").value = ev.end || "";
+  pickedAlert = ev.alert || "";
   syncTimeUi();
   $("#evFreq").value = ev.repeat?.freq || "";
   $("#evDur").value = ev.repeat?.dur || "inf";
@@ -1130,7 +1132,28 @@ function openEvent(ev) {
 const toMin = (t) => (t ? +t.slice(0, 2) * 60 + +t.slice(3, 5) : null);
 const fromMin = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 let lastStart = "";
+// Varsel på avtalen: valgene avhenger av om den har klokkeslett (minutter før) eller er heldag/bursdag (dager før).
+let pickedAlert = "";
+function renderAlert() {
+  const timed = !!$("#evTime").value && !$("#evBday").checked;
+  const std = `Standard (${remindText(pushPrefs.remindMin)})`;
+  const opts = timed
+    ? [["", std], ["off", "Ingen"], ["0", "Når den starter"], ["5", "5 min før"], ["15", "15 min før"], ["30", "30 min før"], ["60", "1 time før"], ["120", "2 timer før"], ["1440", "1 dag før"]]
+    : [["", "Ingen"], ["d0", "Samme dag kl. 08"], ["d1", "Dagen før kl. 18"], ["d7", "En uke før kl. 18"]];
+  const sel = $("#evAlert");
+  sel.replaceChildren(...opts.map(([v, t]) => Object.assign(document.createElement("option"), { value: v, textContent: t })));
+  sel.value = opts.some(([v]) => v === pickedAlert) ? pickedAlert : "";
+  const hint = $("#evAlertHint");
+  const pushOn = store.get("push") === "on" && pushSupported() && Notification.permission === "granted";
+  hint.hidden = pushOn || (!sel.value && !timed);
+  hint.textContent = "Varsler er ikke slått på på denne enheten. Slå dem på under Innstillinger → Varsler. Varselet går til alle i familien som har varsler på.";
+  if (pushOn && sel.value && sel.value !== "off") { hint.hidden = false; hint.textContent = "Varselet går til alle i familien som har slått på påminnelser."; }
+}
+const remindText = (m) => (m >= 60 ? (m === 60 ? "1 time før" : `${m / 60} timer før`) : `${m} min før`);
+$("#evAlert").onchange = () => { pickedAlert = $("#evAlert").value; renderAlert(); };
+
 function syncTimeUi() {
+  renderAlert();
   const start = $("#evTime").value;
   $("#evEnd").disabled = !start;
   if (!start) $("#evEnd").value = "";
@@ -1174,6 +1197,7 @@ $("#evForm").onsubmit = (e) => {
   if (!data.title || !data.date) return;
   const freq = $("#evBday").checked ? "" : $("#evFreq").value;
   if (!$("#evBday").checked && pickedIcon) data.icon = pickedIcon;
+  if ($("#evAlert").value) data.alert = $("#evAlert").value;
   if ($("#evBday").checked) {
     const y = +data.date.slice(0, 4);
     Object.assign(data, { time: "", end: "", kind: "bday", repeat: { freq: "yearly", dur: "inf" } });
@@ -1190,6 +1214,7 @@ $("#evForm").onsubmit = (e) => {
     delete editing.kind;
     delete editing.born;
     delete editing.icon;
+    delete editing.alert;
     Object.assign(editing, data);
     send({ t: "evEdit", id: editing.id, ...data });
   } else {

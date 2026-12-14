@@ -3,7 +3,7 @@ import { cleanRepeat, endIso, firstIso, rrule } from "../public/recur.js";
 import { parseIcs } from "./ics.js";
 import { EVENT_ICON_IDS } from "../public/eventicons.js";
 import { makeVapid, sendPush } from "./push.js";
-import { changesPayload, cleanPrefs, dueBetween } from "./notify.js";
+import { changesPayload, cleanAlert, cleanPrefs, dueBetween } from "./notify.js";
 import { isSkattUrl, skattEvents, skattIcs, skattKinds } from "./skatt.js";
 import { forecast, nearestPlace, roundCoord, searchPlace } from "./weather.js";
 import { minutes, recipeFrom } from "../public/restefest/les-oppskrift.js";
@@ -491,6 +491,8 @@ export class Family extends DurableObject {
         if (bday && Number.isInteger(bornYear) && bornYear >= 1900 && bornYear <= new Date().getFullYear()) data.born = bornYear;
         if (repeat) data.repeat = repeat;
         if (!bday && EVENT_ICON_IDS.has(msg.icon)) data.icon = msg.icon;
+        const alert = cleanAlert(msg.alert, !!time);
+        if (alert) data.alert = alert;
         if (msg.t === "evEdit") {
           const ev = st.events.find((e) => e.id === msg.id);
           if (!ev) return false;
@@ -498,6 +500,7 @@ export class Family extends DurableObject {
           delete ev.kind;
           delete ev.born;
           delete ev.icon;
+          delete ev.alert;
           Object.assign(ev, data);
         } else {
           // Rydd bort avtaler som var ferdige for over ett år siden.
